@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anil Kumar Chaudhary | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#2563eb;
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --text:#1e293b;
+    --shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.dark{
+    --bg:#0f172a;
+    --card:#1e293b;
+    --text:#f8fafc;
+    --shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:.4s;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.dark header{
+    background:rgba(15,23,42,.8);
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px;
+}
+
+.logo{
+    font-size:1.4rem;
+    font-weight:700;
+    color:var(--primary);
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:500;
+}
+
+.toggle{
+    cursor:pointer;
+    border:none;
+    background:var(--primary);
+    color:white;
+    padding:8px 15px;
+    border-radius:20px;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    max-width:1200px;
+    margin:auto;
+    padding:100px 20px;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.hero img{
+    width:320px;
+    height:320px;
+    object-fit:cover;
+    border-radius:50%;
+    border:6px solid var(--primary);
+    box-shadow:var(--shadow);
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+.hero-content{
+    max-width:600px;
+}
+
+.hero h1{
+    font-size:3rem;
+}
+
+.hero h2{
+    color:var(--primary);
+    margin:10px 0;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:30px;
+}
+
+section{
+    max-width:1200px;
+    margin:auto;
+    padding:80px 20px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2rem;
+    margin-bottom:40px;
+}
+
+.card{
+    background:var(--card);
+    padding:25px;
+    border-radius:15px;
+    box-shadow:var(--shadow);
+}
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+}
+
+.skill{
+    text-align:center;
+    padding:15px;
+    background:var(--card);
+    border-radius:10px;
+    box-shadow:var(--shadow);
+}
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.project{
+    background:var(--card);
+    padding:20px;
+    border-radius:15px;
+    box-shadow:var(--shadow);
+}
+
+.timeline{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.timeline-item{
+    background:var(--card);
+    padding:20px;
+    border-left:5px solid var(--primary);
+    box-shadow:var(--shadow);
+}
+
+.contact{
+    text-align:center;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+}
+
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:2rem;
+}
+nav ul{
+display:none;
+}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">Anil Kumar Chaudhary</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<button class="toggle" onclick="toggleMode()">🌙 Mode</button>
+
+</nav>
+</header>
+
+<section class="hero">
+
+<img src="profile.jpeg" alt="Anil Kumar">
+
+<div class="hero-content">
+<h1>Anil Kumar Chaudhary</h1>
+<h2>Software Engineer</h2>
+
+<p>
+M.Tech in Computer Science & Engineering with expertise in
+Python, C, C++, Web Development and Cyber Security.
+Passionate about software development, teaching and innovation.
+</p>
+
+<a href="resume.pdf" class="btn" download>
+📄 Download Resume
+</a>
+
+</div>
+
+</section>
+
+<section id="about" class="fade">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="card">
+
+<p>
+
+I am a Computer Science Engineer with Diploma, B.Tech and M.Tech
+in CSE. I enjoy building web applications, solving technical
+problems and exploring cyber security technologies.
+
+</p>
+
+</div>
+
+</section>
+
+<section id="education" class="fade">
+
+<h2 class="section-title">Education</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h3>M.Tech (CSE)</h3>
+<p>IES College of Technology, Bhopal</p>
+<p>82%</p>
+</div>
+
+<div class="timeline-item">
+<h3>B.Tech (CSE)</h3>
+<p>IES College of Technology, Bhopal</p>
+<p>78.20%</p>
+</div>
+
+<div class="timeline-item">
+<h3>Diploma in Computer Science</h3>
+<p>Government Polytechnic College, Dumka</p>
+<p>77.38%</p>
+</div>
+
+<div class="timeline-item">
+<h3>10th</h3>
+<p>Government High School Dumariya</p>
+<p>76.60%</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="skills" class="fade">
+
+<h2 class="section-title">Skills</h2>
+
+<div class="skills">
+
+<div class="skill">Python</div>
+<div class="skill">C</div>
+<div class="skill">C++</div>
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Web Development</div>
+<div class="skill">Cyber Security</div>
+
+</div>
+
+</section>
+
+<section id="projects" class="fade">
+
+<h2 class="section-title">Projects</h2>
+
+<div class="projects">
+
+<div class="project">
+<h3>Voice Controlled Car</h3>
+<p>
+Voice-operated robotic vehicle using wireless communication.
+</p>
+</div>
+
+<div class="project">
+<h3>Placement Cell Website</h3>
+<p>
+Portal for students, recruiters and placement management.
+</p>
+</div>
+
+<div class="project">
+<h3>COVID-19 Testing Website</h3>
+<p>
+Online registration and appointment management system.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="fade">
+
+<h2 class="section-title">Contact</h2>
+
+<div class="card contact">
+
+<p><strong>Email:</strong></p>
+<p>anilkumarcse35@gmail.com</p>
+ <p><strong>LinkedIn:</strong></p>
+<p>
+<a href="https://www.linkedin.com/in/anilkumarcse" target="_blank">
+www.linkedin.com/in/anilkumarcse
+</a>
+</p>
+<br>
+
+<a href="mailto:anilkumarcse35@gmail.com" class="btn">
+Contact Me
+</a>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Anil Kumar Chaudhary | Portfolio Website
+</footer>
+
+<script>
+
+function toggleMode(){
+document.body.classList.toggle('dark');
+}
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+});
+
+document.querySelectorAll('.fade').forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
